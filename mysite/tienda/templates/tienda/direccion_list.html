@@ -1,0 +1,45 @@
+{% extends 'tienda/base.html' %}
+
+{% block title %}Direcciones{% endblock %}
+
+{% block content %}
+<div class="card">
+    <div class="card-header d-flex justify-content-between align-items-center">
+        <h1 class="card-title mb-0">Direcciones Registradas</h1>
+        <a href="{% url 'direccion-create' %}" class="btn btn-success">Añadir Dirección</a>
+    </div>
+    <div class="card-body">
+        <table class="table table-striped table-hover">
+            <thead class="table-dark">
+                <tr>
+                    <th>Calle</th>
+                    <th>Número Exterior</th>
+                    <th>Ciudad</th>
+                    <th>Estado</th>
+                    <th>País</th>
+                    <th>Código Postal</th>
+                    <th>Referencia</th>
+                    <th>Acciones</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for direccion in object_list %}
+                    <tr>
+                        <td>{{ direccion.calle }}</td>
+                        <td>{{ direccion.numero_exterior }}</td>
+                        <td>{{ direccion.ciudad }}</td>
+                        <td>{{ direccion.estado }}</td>
+                        <td>{{ direccion.pais }}</td>
+                        <td>{{ direccion.codigo_postal }}</td>
+                        <td>{{ direccion.referencia }}</td>
+                        <td>
+                            <a href="{% url 'direccion-update' direccion.pk %}" class="btn btn-primary btn-sm">Editar</a>
+                            <a href="{% url 'direccion-delete' direccion.pk %}" class="btn btn-danger btn-sm">Eliminar</a>
+                        </td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,62 @@
+{% extends 'tienda/base.html' %}
+{% load form_filters %}
+
+{% block title %}
+    {% if object %}Editar Factura{% else %}Crear Factura{% endif %}
+{% endblock %}
+
+{% block content %}
+<div class="card">
+    <div class="card-header">
+        <h1 class="card-title">
+            {% if object %}Editar Factura{% else %}Crear Factura{% endif %}
+        </h1>
+    </div>
+    <div class="card-body">
+        <form method="post">
+            {# {% csrf_token %} #} <!-- No longer needed for this view -->
+
+            {{ form.non_field_errors }}
+
+            <div class="row">
+                <div class="col-md-6 mb-3">
+                    <label for="{{ form.cliente.id_for_label }}" class="form-label">{{ form.cliente.label }}</label>
+                    {{ form.cliente|add_class:"form-control" }}
+                </div>
+                <div class="col-md-6 mb-3">
+                    <label for="{{ form.fecha.id_for_label }}" class="form-label">{{ form.fecha.label }}</label>
+                    {{ form.fecha|add_class:"form-control" }}
+                </div>
+            </div>
+
+            <div class="row">
+                <div class="col-md-6 mb-3">
+                    <label for="{{ form.total.id_for_label }}" class="form-label">{{ form.total.label }}</label>
+                    {{ form.total|add_class:"form-control" }}
+                </div>
+                <div class="col-md-6 mb-3">
+                    <label for="{{ form.metodo_pago.id_for_label }}" class="form-label">{{ form.metodo_pago.label }}</label>
+                    {{ form.metodo_pago|add_class:"form-control" }}
+                </div>
+            </div>
+
+            <div class="row">
+                <div class="col-md-6 mb-3">
+                    <label for="{{ form.empleado.id_for_label }}" class="form-label">{{ form.empleado.label }}</label>
+                    {{ form.empleado|add_class:"form-control" }}
+                </div>
+                <div class="col-md-6 mb-3">
+                    <label for="{{ form.nombre_producto.id_for_label }}" class="form-label">{{ form.nombre_producto.label }}</label>
+                    {{ form.nombre_producto|add_class:"form-control" }}
+                </div>
+            </div>
+
+            <hr>
+
+            <button type="submit" class="btn btn-primary">Guardar Factura</button>
+            <a href="{% url 'factura-list' %}" class="btn btn-secondary">Cancelar</a>
+        </form>
+    </div>
+</div>
+
+{% endblock %}
